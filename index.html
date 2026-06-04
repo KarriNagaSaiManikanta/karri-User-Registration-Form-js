@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Regex Form Validation</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial;
+      }
+
+      body {
+        background: orangered;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+      }
+
+      .container {
+        width: 400px;
+      }
+
+      form {
+        background: white;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      h1 {
+        text-align: center;
+        margin-bottom: 20px;
+      }
+
+      .form-group {
+        margin-bottom: 20px;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 5px;
+      }
+
+      input {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        outline: none;
+      }
+
+      input:focus {
+        border-color: black;
+      }
+
+      small {
+        color: red;
+      }
+
+      .submit-btn,
+      .show-btn {
+        width: 100%;
+        padding: 12px;
+        border: none;
+        background: black;
+        color: white;
+        border-radius: 5px;
+        cursor: pointer;
+        margin-top: 10px;
+      }
+
+      .submit-btn:hover,
+      .show-btn:hover {
+        background: #333;
+      }
+
+      #successmessage {
+        margin-top: 20px;
+        text-align: center;
+        color: white;
+      }
+
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>User Registration</h1>
+      <form action="" id="registration">
+        <div class="form-group">
+          <label for="">Full Name</label>
+          <input type="text" placeholder="Enter your name" id="name" />
+          <small id="nameerror"></small>
+        </div>
+        <div class="form-group">
+          <label for="">Email</label>
+          <input type="text" placeholder="Enter your mail" id="mail" />
+          <small id="mailerror"></small>
+        </div>
+        <div class="form-group">
+          <label for="">Password</label>
+          <input
+            type="password"
+            placeholder="Enter Your password"
+            id="password"
+          />
+          <small id="passworderror"></small>
+        </div>
+        <div class="form-group">
+          <label for="">Confirm Password</label>
+          <input
+            type="password"
+            placeholder="Confirm Your password"
+            id="cpassword"
+          />
+          <small id="cpassworderror"></small>
+        </div>
+        <button type="button" class="show-btn"onclick='showPass()'>Show Password</button>
+        <button type="submit" class="submit-btn">Submit</button>
+      </form>
+
+      <div id="successmessage"></div>
+    </div>
+
+    <script>
+      let form = document.getElementById("registration");
+      form.onsubmit = function (e) {
+        e.preventDefault()
+        let name = document.getElementById('name');
+        let mail = document.getElementById("mail");
+        let pass = document.getElementById("password");
+        let cpass = document.getElementById("cpassword");
+        let nameerr = document.getElementById("nameerror");
+        let mailerr = document.getElementById("mailerror");
+        let passerr = document.getElementById("passworderror");
+        let cpasserr = document.getElementById("cpassworderror");
+        let smessage =document.getElementById('successmessage')
+        // console.log(name);
+        // console.log(nameerr);
+        nameerr.innerHTML=""
+        mailerr.innerHTML=""
+        passerr.innerHTML=""
+        cpasserr.innerHTML=""
+        smessage.innerHTML=""
+        let isValid =true
+        if(name.value==""){
+         nameerr.innerHTML='Name is required '
+         isValid=false
+        }
+        if(isValid){
+          smessage.innerHTML='Form submited successfull'
+        }
+        let emailpattern=/[A-Za-z0-9._]+@[a-z]+\.[a-z]{3}/
+       
+        if(!mail.value.match(emailpattern)){
+            mailerr.innerHTML="enter valid mail"
+        }
+        let passwordpattern =
+/^(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9])(?=.*[@#$%^&*]).{8,}$/;
+       if (!pass.value.match(passwordpattern)) {
+    passerr.innerHTML =
+      "Password must contain uppercase, lowercase, number and special character";
+    isValid = false;
+}
+
+if(cpass.value==""){
+    cpasserr.innerHTML="enter conform password"
+    isValid=false
+}else if(cpass.vale !==pass.vale){
+    cpasserr.innerHTML="conform password is not matching"
+    isValid=false
+}
+
+//  let pass = document.getElementById("password");
+
+    if (pass.type === "password") {
+        pass.type = "text";
+    } else {
+        pass.type = "password";
+    }
+
+    
+        name.value=""
+        mail.value=""
+        pass.value=""
+        cpass.value=""
+      };
+      function showPass() {
+    let pass = document.getElementById("password");
+    let cpass = document.getElementById("cpassword");
+
+    if (pass.type === "password") {
+        pass.type = "text";
+    } else {
+        pass.type = "password";
+    }
+     if (cpass.type === "password") {
+        cpass.type = "text";
+    } else {
+        cpass.type = "password";
+    }
+}
+    </script>
+  </body>
+</html>
